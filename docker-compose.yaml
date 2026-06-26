@@ -1,0 +1,17 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: opencode/Dockerfile
+
+    container_name: workspace
+
+    stdin_open: true
+    tty: true
+
+    volumes:
+      - ./workspace:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ~/.ssh:/root/.ssh:ro
+
+    working_dir: /workspace
